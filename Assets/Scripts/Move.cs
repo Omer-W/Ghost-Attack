@@ -11,16 +11,14 @@ public class Move : MonoBehaviour
     public float dashTime = 0.15f;
     public float score;
     public float health = 100;
+    public bool facingLeft;
     public ProjectileBehavior projectileBehavior;
-    public ProjectileBehaviorLeft projectileBehaviorLeft;
     public Transform launchOffset;
-    public Transform launchOffsetTwo;
     private Animator animator;
     private Rigidbody2D rb;
     private float horizontal;
     private bool canJump;
     private bool isDashing;
-    private bool facingLeft;
     private float dashTimer;
     private float cooldown;
     private float prevDash;
@@ -50,15 +48,17 @@ public class Move : MonoBehaviour
         {
             if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
             {
+                if(!facingLeft)
+                    flip();
                 horizontal = -1f;
                 animator.SetBool("isWalking", true);
-                facingLeft = true;
             }
             if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
             {
+                if(facingLeft)
+                    flip();
                 horizontal = 1f;
                 animator.SetBool("isWalking", true);
-                facingLeft = false;
             }
         }
 
@@ -74,19 +74,9 @@ public class Move : MonoBehaviour
         }
         if(Mouse.current.leftButton.wasPressedThisFrame)
         {
-            /*
-            if (facingLeft)
-            {
-                Instantiate(projectileBehaviorLeft, launchOffsetTwo.position, transform.rotation);
-            }
-            else
-            {
-            */
-                Instantiate(projectileBehavior, launchOffset.position, transform.rotation);
-            //}
+            Instantiate(projectileBehavior, launchOffset.position, transform.rotation);
         }
     }
-
 
     void FixedUpdate()
     {
@@ -129,6 +119,14 @@ public class Move : MonoBehaviour
         if (Time.time >= prevDash + cooldown)
             return true;
         return false;
+    }
+
+    void flip()
+    {
+        facingLeft = !facingLeft;
+        Vector3 localScale = transform.localScale;
+        localScale.x *= -1;
+        transform.localScale = localScale;
     }
     
 }
