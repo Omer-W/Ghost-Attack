@@ -212,10 +212,17 @@ MonoBehaviour:
   jumpPower: 7
   dashSpeed: 12
   dashTime: 0.15
+  score: 0
+  health: 100
+  mana: 100
+  manaLoss: 0.1
+  jumpsLeft: 2
+  numGhosts: 4
+  facingLeft: 0
+  invisible: 0
   projectileBehavior: {fileID: 7543648244627478764, guid: 8ed502b58174bb2439cc86733a53e618, type: 3}
-  projectileBehaviorLeft: {fileID: 8928379500090294277, guid: 8ed502b58174bb2439cc86733a53e618, type: 3}
+  redGhost: {fileID: 4583730948415962071, guid: ac9b7d2f2bc704944b7e58d678e0012f, type: 3}
   launchOffset: {fileID: 40615318929369353}
-  launchOffsetTwo: {fileID: 8247177541757993505}
 --- !u!50 &3571723938048596659
 Rigidbody2D:
   serializedVersion: 5

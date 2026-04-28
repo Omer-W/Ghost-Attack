@@ -27,9 +27,9 @@ public class ProjectileBehavior : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!collision.gameObject.CompareTag("Player")&&!collision.gameObject.CompareTag("Projectile"))
+        if (!collision.gameObject.CompareTag("Player") && !collision.gameObject.CompareTag("Projectile") && !collision.gameObject.CompareTag("Collectible"))
             Destroy(gameObject);
     }
 

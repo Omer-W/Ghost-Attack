@@ -8,10 +8,13 @@ public class RedGhost : MonoBehaviour
     private float horizontal;
     private float vertical;
     private float health = 100;
+    private int num;
     public Coin coin;
+    public HealthCoin healthCoin;
     public float speed = 1.0f;
     public float coolDownTime = 2.0f;
     public float futureTime = 0f;
+    public float damageGiven = 20;
     private Rigidbody2D rb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,7 +29,16 @@ public class RedGhost : MonoBehaviour
         if(health <= 0)
         {
             player.GetComponent<Move>().score += 5;
-            Instantiate(coin, gameObject.transform.position, transform.rotation);
+            player.GetComponent<Move>().enemyCount--;
+            num = Random.Range(0, 2);
+            if (num == 0)
+            {
+                Instantiate(coin, gameObject.transform.position, transform.rotation);
+            }
+            else
+            {
+                Instantiate(healthCoin, gameObject.transform.position, transform.rotation);
+            }
             Debug.Log("Score: "+player.GetComponent<Move>().score);
             Destroy(gameObject);
         }
@@ -61,17 +73,18 @@ public class RedGhost : MonoBehaviour
         rb.linearVelocity = new Vector2(horizontal * speed, vertical * speed);
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.CompareTag("Projectile"))
+        if (collision.gameObject.CompareTag("Projectile"))
         {
             health -= 35;
+            Destroy(collision.gameObject);
         }
-        if(collision.gameObject.CompareTag("Player")&&Time.time > futureTime)
+        if (collision.gameObject.CompareTag("Player") && Time.time > futureTime)
         {
-            player.GetComponent<Move>().health -= 20;
+            player.GetComponent<Move>().health -= damageGiven;
             futureTime = Time.time + coolDownTime;
-            Debug.Log("Your Health: "+player.GetComponent<Move>().health);
+            Debug.Log("Your Health: " + player.GetComponent<Move>().health);
         }
     }
 }

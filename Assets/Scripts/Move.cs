@@ -2,6 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+using System.Collections;
 
 public class Move : MonoBehaviour
 {
@@ -13,12 +14,17 @@ public class Move : MonoBehaviour
     public float health = 100f;
     public float mana = 100f;
     public float manaLoss = 0.1f;
+    public float jumpsLeft = 2;
+    public float enemyCount;
+    public int numGhosts = 5;
     public bool facingLeft;
     public bool invisible;
     public ProjectileBehavior projectileBehavior;
+    public RedGhost redGhost;
     public Transform launchOffset;
     private Animator animator;
     private Rigidbody2D rb;
+    private float pos;
     private float horizontal;
     private bool canJump;
     private bool isDashing;
@@ -30,12 +36,17 @@ public class Move : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-        canJump = true;
         facingLeft = false;
         cooldown = 2f;
         prevDash = -Mathf.Infinity;
         score = 0;
         invisible = true;
+        for (int i = 0; i < numGhosts; i++)
+        {
+            enemyCount++;
+            pos = Random.Range(1, numGhosts);
+            StartCoroutine(SpawnGhost(pos, i*2f));
+        }
     }
 
     void Update()
@@ -47,6 +58,16 @@ public class Move : MonoBehaviour
         {
             //Application.Quit();
             Destroy(gameObject);
+        }
+        if (enemyCount <= 0)
+        {
+            numGhosts *= 2;
+            for (int i = 0; i < numGhosts; i++)
+            {
+                enemyCount++;
+                pos = Random.Range(1, numGhosts);
+                StartCoroutine(SpawnGhost(pos, i*2f));
+            }
         }
         if (!isDashing)
         {
@@ -66,9 +87,10 @@ public class Move : MonoBehaviour
             }
         }
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && canJump)
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && jumpsLeft>0)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpPower);
+            jumpsLeft--;
         }
 
         if (Keyboard.current.leftShiftKey.wasPressedThisFrame && canDash())
@@ -110,15 +132,9 @@ public class Move : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground"))
-            canJump = true;
+            jumpsLeft = 2 ;
     }
-
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        if (collision.gameObject.CompareTag("Ground"))
-            canJump = false;
-    }
-
+    
     void StartDash()
     {
         isDashing = true;
@@ -142,5 +158,26 @@ public class Move : MonoBehaviour
         localScale.x *= -1;
         transform.localScale = localScale;
     }
-    
+
+    IEnumerator SpawnGhost(float pos, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        pos = pos % 4;
+        if(pos==1)
+        {
+            Instantiate(redGhost, new Vector3(-9, 1, 0), transform.rotation);
+        }
+        if(pos==2)
+        {
+            Instantiate(redGhost, new Vector3(7, 1, 0), transform.rotation);
+        }
+        if (pos==3)
+        {
+            Instantiate(redGhost, new Vector3(-7, 5, 0), transform.rotation);
+        }
+        if (pos==0)
+        {
+            Instantiate(redGhost, new Vector3(5, 5, 0), transform.rotation);
+        }
+    }
 }

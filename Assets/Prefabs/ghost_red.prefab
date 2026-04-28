@@ -124,7 +124,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -180,6 +180,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RedGhost
   coin: {fileID: 4679106440302955769, guid: da4b75a0333e8b549a1dd3e4cab3909d, type: 3}
+  healthCoin: {fileID: -6475989969645692554, guid: 95564bed3ce135f4a871377fbcd99db2, type: 3}
   speed: 1
   coolDownTime: 2
   futureTime: 0
+  damageGiven: 20
