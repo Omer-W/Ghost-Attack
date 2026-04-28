@@ -8,6 +8,7 @@ public class RedGhost : MonoBehaviour
     private float horizontal;
     private float vertical;
     private float health = 100;
+    public Coin coin;
     public float speed = 1.0f;
     public float coolDownTime = 2.0f;
     public float futureTime = 0f;
@@ -24,8 +25,10 @@ public class RedGhost : MonoBehaviour
     {
         if(health <= 0)
         {
-            Destroy(gameObject);
             player.GetComponent<Move>().score += 5;
+            Instantiate(coin, gameObject.transform.position, transform.rotation);
+            Debug.Log("Score: "+player.GetComponent<Move>().score);
+            Destroy(gameObject);
         }
         if(gameObject.transform.position.x < player.transform.position.x)
         {
@@ -42,6 +45,14 @@ public class RedGhost : MonoBehaviour
         if(gameObject.transform.position.y > player.transform.position.y) 
         { 
             vertical = -1f;
+        }
+        if (player.GetComponent<Move>().invisible)
+        {
+            GetComponent<Renderer>().enabled = false;
+        }
+        else
+        {
+            GetComponent<Renderer>().enabled = true;
         }
     }
 
@@ -60,7 +71,7 @@ public class RedGhost : MonoBehaviour
         {
             player.GetComponent<Move>().health -= 20;
             futureTime = Time.time + coolDownTime;
-            Debug.Log(player.GetComponent<Move>().health);
+            Debug.Log("Your Health: "+player.GetComponent<Move>().health);
         }
     }
 }

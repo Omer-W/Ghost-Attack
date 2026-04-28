@@ -10,8 +10,11 @@ public class Move : MonoBehaviour
     public float dashSpeed = 12f;
     public float dashTime = 0.15f;
     public float score;
-    public float health = 100;
+    public float health = 100f;
+    public float mana = 100f;
+    public float manaLoss = 0.1f;
     public bool facingLeft;
+    public bool invisible;
     public ProjectileBehavior projectileBehavior;
     public Transform launchOffset;
     private Animator animator;
@@ -32,6 +35,7 @@ public class Move : MonoBehaviour
         cooldown = 2f;
         prevDash = -Mathf.Infinity;
         score = 0;
+        invisible = true;
     }
 
     void Update()
@@ -75,6 +79,16 @@ public class Move : MonoBehaviour
         if(Mouse.current.leftButton.wasPressedThisFrame)
         {
             Instantiate(projectileBehavior, launchOffset.position, transform.rotation);
+        }
+        if(Keyboard.current.eKey.isPressed&&mana>0)
+        {
+            invisible = false;
+            mana -= manaLoss;
+            Debug.Log("Your Mana: " + mana);
+        }
+        else
+        {
+            invisible = true;
         }
     }
 

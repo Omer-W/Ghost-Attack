@@ -179,4 +179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dba5cd9d41a0eca41bef2e7b48630179, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RedGhost
+  coin: {fileID: 4679106440302955769, guid: da4b75a0333e8b549a1dd3e4cab3909d, type: 3}
   speed: 1
+  coolDownTime: 2
+  futureTime: 0
