@@ -180,7 +180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RedGhost
   coin: {fileID: 4679106440302955769, guid: da4b75a0333e8b549a1dd3e4cab3909d, type: 3}
-  healthCoin: {fileID: -6475989969645692554, guid: 95564bed3ce135f4a871377fbcd99db2, type: 3}
+  healthCoin: {fileID: -4411817889138376082, guid: 026ed038b24fcf743a25a0d82845f89d, type: 3}
   speed: 1
   coolDownTime: 2
   futureTime: 0

@@ -37,7 +37,7 @@ public class Move : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         facingLeft = false;
-        cooldown = 2f;
+        cooldown = 1f;
         prevDash = -Mathf.Infinity;
         score = 0;
         invisible = true;
