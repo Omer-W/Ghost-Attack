@@ -24,7 +24,6 @@ public class HealthCoin : MonoBehaviour
             player.GetComponent<Move>().health += healthIncrease;
             if (player.GetComponent<Move>().health > 100)
                 player.GetComponent<Move>().health = 100;
-            Debug.Log("Added Health! " + player.GetComponent<Move>().health);
             Destroy(gameObject);
         }
     }

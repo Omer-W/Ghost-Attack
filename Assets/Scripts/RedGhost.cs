@@ -39,10 +39,20 @@ public class RedGhost : MonoBehaviour
             {
                 Instantiate(healthCoin, gameObject.transform.position, transform.rotation);
             }
-            Debug.Log("Score: "+player.GetComponent<Move>().score);
             Destroy(gameObject);
         }
-        if(gameObject.transform.position.x < player.transform.position.x)
+
+        float dist = Vector2.Distance(transform.position, player.transform.position);
+        if (dist<=2f)
+        {
+            player.GetComponent<Move>().invisible = false;
+        }
+        if(!player.GetComponent<Move>().ePressed&&dist>2f)
+        {
+            player.GetComponent<Move>().invisible = true;
+        }
+
+        if (gameObject.transform.position.x < player.transform.position.x)
         {
             horizontal = 1f;
         }
@@ -58,6 +68,7 @@ public class RedGhost : MonoBehaviour
         { 
             vertical = -1f;
         }
+
         if (player.GetComponent<Move>().invisible)
         {
             GetComponent<Renderer>().enabled = false;
@@ -84,7 +95,6 @@ public class RedGhost : MonoBehaviour
         {
             player.GetComponent<Move>().health -= damageGiven;
             futureTime = Time.time + coolDownTime;
-            Debug.Log("Your Health: " + player.GetComponent<Move>().health);
         }
     }
 }

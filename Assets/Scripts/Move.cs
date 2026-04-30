@@ -3,6 +3,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using System.Collections;
+using UnityEngine.Experimental.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class Move : MonoBehaviour
 {
@@ -19,14 +21,16 @@ public class Move : MonoBehaviour
     public int numGhosts = 5;
     public bool facingLeft;
     public bool invisible;
+    public bool ePressed;
     public ProjectileBehavior projectileBehavior;
     public RedGhost redGhost;
     public Transform launchOffset;
+    public Light2D globalLight;
+    public Light2D spotLight;
     private Animator animator;
     private Rigidbody2D rb;
     private float pos;
     private float horizontal;
-    private bool canJump;
     private bool isDashing;
     private float dashTimer;
     private float cooldown;
@@ -105,12 +109,16 @@ public class Move : MonoBehaviour
         if(Keyboard.current.eKey.isPressed&&mana>0)
         {
             invisible = false;
+            ePressed = true;
             mana -= manaLoss;
-            Debug.Log("Your Mana: " + mana);
+            globalLight.intensity = 1;
+            spotLight.intensity = 0;
         }
         else
         {
-            invisible = true;
+            ePressed = false;
+            globalLight.intensity = 0.1f;
+            spotLight.intensity = 1;
         }
     }
 

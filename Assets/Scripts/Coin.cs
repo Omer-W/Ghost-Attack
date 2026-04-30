@@ -26,7 +26,6 @@ public class Coin : MonoBehaviour
                 player.GetComponent<Move>().mana = 100;
             if (player.GetComponent<Move>().mana < 0)
                 player.GetComponent<Move>().mana = 0;
-            Debug.Log("Added Mana! "+player.GetComponent<Move>().mana);
             Destroy(gameObject);
         }
     }
